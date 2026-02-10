@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "courier-fraud-checker-bd"
-version = "0.0.1"
+version = "1.0.0"
 description = "Fraud detection tool for e-commerce platforms to analyze customer order behavior across Bangladeshi couriers (Pathao, Steadfast)."
 license = "GPL-3.0-only"
 readme = "README.md"

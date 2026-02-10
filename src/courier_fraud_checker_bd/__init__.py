@@ -8,7 +8,7 @@ from .services.pathao import PathaoService
 # from .services.redx import RedxService  # Disabled: RedX now requires OTP verification
 from .services.steadfast import SteadfastService
 
-__version__ = "0.0.1"
+__version__ = "1.0.0"
 __all__ = [
     "CourierFraudChecker",
     "check",
