@@ -1,8 +1,10 @@
 # Courier Fraud Checker BD
 
-A fraud detection tool for e-commerce platforms to analyze customer order behavior across Bangladeshi courier services — **Pathao**, **Steadfast**, and **RedX**.
+A fraud detection tool for e-commerce platforms to analyze customer order behavior across Bangladeshi courier services — **Pathao** and **Steadfast**.
 
 Check a customer's delivery history (successful deliveries vs. cancellations) to identify potential fraud patterns before accepting orders.
+
+> **Note:** RedX integration is temporarily disabled because RedX recently implemented OTP verification for login, which cannot be automated.
 
 ## Installation
 
@@ -19,8 +21,6 @@ PATHAO_USER=your_pathao_username
 PATHAO_PASSWORD=your_pathao_password
 STEADFAST_USER=your_steadfast_email
 STEADFAST_PASSWORD=your_steadfast_password
-REDX_PHONE=your_redx_phone
-REDX_PASSWORD=your_redx_password
 ```
 
 ## Usage
@@ -36,7 +36,6 @@ print(result)
 # {
 #     "steadfast": {"success": 15, "cancel": 2, "total": 17},
 #     "pathao": {"success": 8, "cancel": 1, "total": 9},
-#     "redx": {"success": 5, "cancel": 0, "total": 5},
 # }
 ```
 
@@ -45,7 +44,6 @@ print(result)
 ```python
 result = checker.check_pathao("01712345678")
 result = checker.check_steadfast("01712345678")
-result = checker.check_redx("01712345678")
 ```
 
 ### Pass credentials directly
@@ -54,23 +52,19 @@ result = checker.check_redx("01712345678")
 checker = CourierFraudChecker(config={
     "pathao": {"user": "your_username", "password": "your_password"},
     "steadfast": {"user": "your_email", "password": "your_password"},
-    "redx": {"phone": "01XXXXXXXXX", "password": "your_password"},
 })
 ```
 
 ### Use individual services
 
 ```python
-from courier_fraud_checker_bd.services import PathaoService, SteadfastService, RedxService
+from courier_fraud_checker_bd.services import PathaoService, SteadfastService
 
 pathao = PathaoService(username="...", password="...")
 result = pathao.check("01712345678")
 
 steadfast = SteadfastService(email="...", password="...")
 result = steadfast.check("01712345678")
-
-redx = RedxService(phone="01XXXXXXXXX", password="...")
-result = redx.check("01712345678")
 ```
 
 ### Quick one-liner

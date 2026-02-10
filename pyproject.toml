@@ -4,8 +4,8 @@ build-backend = "hatchling.build"
 
 [project]
 name = "courier-fraud-checker-bd"
-version = "0.1.1"
-description = "Fraud detection tool for e-commerce platforms to analyze customer order behavior across Bangladeshi couriers (Pathao, Steadfast, RedX)."
+version = "0.0.1"
+description = "Fraud detection tool for e-commerce platforms to analyze customer order behavior across Bangladeshi couriers (Pathao, Steadfast)."
 license = "GPL-3.0-only"
 readme = "README.md"
 requires-python = ">=3.9"
@@ -16,7 +16,6 @@ keywords = [
     "courier",
     "pathao",
     "steadfast",
-    "redx",
     "bangladesh",
     "delivery tracking",
     "order verification",
@@ -44,6 +43,8 @@ dev = ["pytest>=7.0", "responses>=0.23.0"]
 
 [project.urls]
 Homepage = "https://github.com/Raju-H/courier-fraud-checker-bd"
+Repository = "https://github.com/Raju-H/courier-fraud-checker-bd"
+Issues = "https://github.com/Raju-H/courier-fraud-checker-bd/issues"
 
 [tool.hatch.build.targets.wheel]
 packages = ["src/courier_fraud_checker_bd"]

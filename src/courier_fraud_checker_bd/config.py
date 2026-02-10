@@ -16,16 +16,17 @@ _ENV_MAP = {
         "user": "STEADFAST_USER",
         "password": "STEADFAST_PASSWORD",
     },
-    "redx": {
-        "phone": "REDX_PHONE",
-        "password": "REDX_PASSWORD",
-    },
+    # RedX disabled: now requires OTP verification
+    # "redx": {
+    #     "phone": "REDX_PHONE",
+    #     "password": "REDX_PASSWORD",
+    # },
 }
 
 _REQUIRED_KEYS = {
     "pathao": ["user", "password"],
     "steadfast": ["user", "password"],
-    "redx": ["phone", "password"],
+    # "redx": ["phone", "password"],  # Disabled: OTP required
 }
 
 
@@ -36,7 +37,7 @@ def load_config(overrides: dict | None = None) -> dict:
     environment variables, then merges any explicit overrides on top.
 
     Returns:
-        dict with keys 'pathao', 'steadfast', 'redx', each containing
+        dict with keys 'pathao', 'steadfast', each containing
         their respective credential fields.
     """
     load_dotenv()
